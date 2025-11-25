@@ -1,0 +1,124 @@
+"use client";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import { FiUsers } from "react-icons/fi";
+
+const ClientLogos = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  const clients = [
+    { name: "TechStart Inc.", logo: "/clients/techStart.webp" },
+    { name: "InnovateLab", logo: "/clients/innovateLab.webp" },
+    { name: "Global Retail Co.", logo: "/clients/globalRetail.webp" },
+    { name: "EcoSolutions", logo: "/clients/ecoSolutions.webp" },
+    { name: "HealthCare Plus", logo: "/clients/healthcarePlus.webp" },
+    { name: "Finance Pro", logo: "/clients/financePro.webp" },
+  ];
+
+  return (
+    <section
+      id="clients"
+      ref={ref}
+      className="section-padding bg-background relative overflow-hidden"
+      aria-labelledby="clients-heading"
+    >
+      {/* Decorative background elements */}
+      <div
+        className="absolute inset-0 pointer-events-none overflow-hidden"
+        aria-hidden="true"
+      >
+        <div className="absolute top-1/4 left-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl transform-gpu"></div>
+        <div className="absolute bottom-1/4 right-10 w-80 h-80 bg-secondary/5 rounded-full blur-3xl transform-gpu"></div>
+      </div>
+
+      <div className="container-custom relative z-10">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-20"
+        >
+          <motion.div
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-full mb-6"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <FiUsers className="w-4 h-4" />
+            <span className="text-sm font-medium">Trusted Partners</span>
+          </motion.div>
+
+          <h2
+            id="clients-heading"
+            className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent"
+          >
+            Trusted by <span className="text-gradient">Leading Companies</span>
+          </h2>
+
+
+          <motion.p
+            className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
+            Join 90+ satisfied clients who have transformed their businesses with our solutions.
+          </motion.p>
+        </motion.div>
+
+        {/* Scrolling logos container */}
+        <div className="relative overflow-hidden py-8">
+          <motion.div
+            className="flex gap-20 items-center whitespace-nowrap transform-gpu will-change-transform"
+            animate={isInView ? { x: ["0%", "-48%"] } : {}}
+            transition={{
+              x: {
+                repeat: Infinity,
+                repeatType: "loop",
+                duration: 36,
+                ease: "linear",
+              },
+            }}
+          >
+            {[...clients, ...clients, ...clients].map((client, index) => (
+              <motion.div
+                key={`${client.name}-${index}`}
+                whileHover={{ y: -6, scale: 1.03 }}
+                className="flex-shrink-0 w-64 h-32 bg-gradient-card rounded-2xl shadow-card border border-border/20 flex items-center justify-center grayscale hover:grayscale-0 opacity-80 hover:opacity-100 transition-all duration-500 ease-out transform-gpu"
+                aria-label={client.name}
+              >
+                <img
+                  src={client.logo}
+                  alt={client.name}
+                  className="max-w-[85%] max-h-[75%] object-contain"
+                  loading="lazy"
+                  decoding="async"
+                  width="200"
+                  height="100"
+                />
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* SEO-friendly hidden content */}
+        <div className="sr-only" aria-hidden="true">
+          <h3>Our Valued Clients</h3>
+          <p>
+            AnPrax proudly serves over 500 clients across technology, healthcare,
+            finance, retail, and sustainability sectors.
+          </p>
+          <ul>
+            {clients.map((client, i) => (
+              <li key={i}>{client.name}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ClientLogos;

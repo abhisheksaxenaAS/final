@@ -1,0 +1,34 @@
+/* 🌍 Global layout base */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ✅ Ensure consistent box sizing */
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* ✅ Root wrapper */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+/* Remove leftover Vite demo styles */
+.logo,
+.card,
+.read-the-docs {
+  all: unset;
+}
